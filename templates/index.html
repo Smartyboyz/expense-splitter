@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Splitter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+    <section class="Uploading-section">
+
+        <div class="text">
+            <h1 class="head-text">Expense Splitter</h1>
+            <h4 class="upload-text">Upload Your Bill Image Here:-</h4>
+        </div>
+
+        <div class="upload-container">
+
+            <form action="/" method="post" enctype="multipart/form-data">
+
+                <input type="file" id="inp-upload" class="inp-upload" name="Image" accept="image/*">
+                <button class="btn-submit-img" type="submit">Upload</button>
+
+            </form>
+
+            <div class="imp-preview-container">
+                <img src="https://cdn-icons-png.flaticon.com/512/10654/10654121.png" id="preview" height="400px" width="400px" alt="Upload Your Bill">
+            </div>
+        </div>
+
+    </section>
+
+    <section class="result-section" id="result">
+        <div class="result-container">
+            {% for item in items %}
+                <p>
+                    <span>{{ item.name }}</span>
+                    <span>₹{{ item.price }}</span>
+                </p>
+                {% endfor %}
+                <p class="total">
+                    <span>Total :</span>
+                    <span class="total-ans">{{ total }}</span>
+                </p>
+        </div>
+    </section>
+
+    {% if items %}
+        <script>
+            window.onload = function(){
+                document.getElementById("result").scrollIntoView({
+                    behavior: "smooth"
+                });
+            };
+        </script>
+    {% endif %}
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
