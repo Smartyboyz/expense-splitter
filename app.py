@@ -4,6 +4,7 @@ import os
 
 app = Flask(__name__)
 app.config['upload_folder'] = 'uploads'
+os.makedirs(app.config['upload_folder'], exist_ok=True) 
 
 @app.route('/', methods = ['GET','POST'])
 def home():
